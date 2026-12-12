@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job Application Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Job Application Tracker</h1>
+    <div class="toolbar">
+      <input type="search" id="search" placeholder="Search company, role or notes" aria-label="Search applications">
+      <button id="add" class="primary">Add application</button>
+      <button id="export">Export</button>
+      <button id="import">Import</button>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+    </div>
+  </header>
+
+  <p id="summary" aria-live="polite"></p>
+  <main id="board"></main>
+
+  <dialog id="dialog">
+    <form id="form" method="dialog">
+      <h2 id="dialog-title">Add application</h2>
+      <label>Company <input name="company" required maxlength="100"></label>
+      <label>Role <input name="role" required maxlength="100"></label>
+      <label>Status <select name="status"></select></label>
+      <div class="row">
+        <label>Applied on <input type="date" name="applied"></label>
+        <label>Follow up on <input type="date" name="followUp"></label>
+      </div>
+      <label>Job link <input type="url" name="link" placeholder="https://"></label>
+      <label>Salary <input name="salary" maxlength="50"></label>
+      <label>Notes <textarea name="notes" rows="3" maxlength="2000"></textarea></label>
+      <div class="actions">
+        <button type="button" id="delete" class="danger">Delete</button>
+        <span></span>
+        <button type="button" id="cancel">Cancel</button>
+        <button type="submit" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
