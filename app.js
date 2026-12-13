@@ -36,8 +36,10 @@ function save() {
   localStorage.setItem(KEY, JSON.stringify(jobs));
 }
 
-function today() {
+// Local date as YYYY-MM-DD, shifted by a number of days.
+function today(offset = 0) {
   const d = new Date();
+  d.setDate(d.getDate() + offset);
   const pad = (n) => String(n).padStart(2, "0");
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
@@ -45,6 +47,20 @@ function today() {
 function isDue(job) {
   return job.followUp !== "" && job.followUp <= today() && job.status !== "Rejected";
 }
+
+// Made-up entries. Dates are relative to today so one follow-up always shows as due.
+function sampleJobs() {
+  return [
+    { company: "Northwind Labs", role: "Frontend Developer Intern", status: "Wishlist", notes: "Applications close soon." },
+    { company: "Bluepeak Systems", role: "Software Engineer", status: "Applied", applied: today(-10), followUp: today(-1) },
+    { company: "Cedar Analytics", role: "Data Analyst Intern", status: "Applied", applied: today(-3), followUp: today(4) },
+    { company: "Lumen Works", role: "Full Stack Developer", status: "Interview", applied: today(-18), followUp: today(2), notes: "Technical round next." },
+    { company: "Harbor Cloud", role: "Backend Developer", status: "Offer", applied: today(-35), salary: "8 LPA" },
+    { company: "Quartz Digital", role: "Web Developer", status: "Rejected", applied: today(-25) },
+  ].map((job, i) => clean({ ...job, id: `sample-${i}` }));
+}
+
+const isSample = (job) => job.id.startsWith("sample-");
 
 function el(tag, props = {}, ...children) {
   const node = Object.assign(document.createElement(tag), props);
@@ -121,6 +137,8 @@ function render() {
   $("summary").textContent = jobs.length
     ? `${jobs.length} application${jobs.length === 1 ? "" : "s"}, ${due} follow-up${due === 1 ? "" : "s"} due`
     : "No applications yet. Select “Add application” to start.";
+  $("sample").hidden = jobs.length > 0;
+  $("clear-sample").hidden = !jobs.some(isSample);
 }
 
 function openForm(job) {
@@ -149,6 +167,19 @@ form.addEventListener("submit", (e) => {
 $("add").addEventListener("click", () => openForm(null));
 $("cancel").addEventListener("click", () => dialog.close());
 $("search").addEventListener("input", render);
+
+$("sample").addEventListener("click", () => {
+  jobs = sampleJobs();
+  save();
+  render();
+});
+
+$("clear-sample").addEventListener("click", () => {
+  if (!confirm("Remove all sample entries, including any you edited?")) return;
+  jobs = jobs.filter((j) => !isSample(j));
+  save();
+  render();
+});
 
 $("delete").addEventListener("click", () => {
   if (!confirm("Delete this application?")) return;

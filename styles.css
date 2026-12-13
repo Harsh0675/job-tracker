@@ -24,6 +24,7 @@ button.primary { background: var(--accent); border-color: var(--accent); color: 
 button.danger { color: var(--danger); }
 #search { min-width: 240px; }
 #summary { color: var(--muted); }
+.status { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 #board { display: grid; grid-template-columns: repeat(5, minmax(200px, 1fr)); gap: 12px; overflow-x: auto; align-items: start; }
 .column { background: var(--panel); border: 2px solid transparent; border-radius: 10px; padding: 10px; min-height: 240px; }
 .column.over { border-color: var(--accent); }
