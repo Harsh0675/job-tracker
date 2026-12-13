@@ -11,6 +11,7 @@ A board for tracking job applications from wishlist to offer. Plain HTML, CSS an
 - Follow-up dates, highlighted when due
 - Search by company, role or notes
 - Export and import a JSON backup
+- Phone-friendly layout with stacked columns
 
 ## Run locally
 
