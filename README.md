@@ -4,6 +4,8 @@ A board for tracking job applications from wishlist to offer. Plain HTML, CSS an
 
 **Live:** https://job-application-tracker-rose-eight.vercel.app
 
+![Job Application Tracker board with sample applications](screenshot.png)
+
 ## Features
 
 - Columns for Wishlist, Applied, Interview, Offer and Rejected
