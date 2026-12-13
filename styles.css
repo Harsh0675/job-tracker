@@ -43,3 +43,18 @@ label > * { color: var(--text); width: 100%; }
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .actions { display: flex; gap: 8px; }
 .actions span { flex: 1; }
+
+/* Phones: stack the columns, and use 16px fields so iOS does not zoom on focus. */
+@media (max-width: 700px) {
+  body { padding: 12px; }
+  .toolbar { width: 100%; }
+  #search { flex: 1 1 100%; min-width: 0; }
+  .toolbar button { flex: 1 1 auto; }
+  #board { grid-template-columns: minmax(0, 1fr); }
+  .column { min-height: 0; }
+  .column h3 { margin: 0; }
+  .column h3:not(:last-child) { margin-bottom: 10px; }
+  input, select, textarea, .card .controls > select { font-size: 16px; }
+  button, select, input { min-height: 40px; }
+  .row { grid-template-columns: minmax(0, 1fr); }
+}
