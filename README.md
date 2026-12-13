@@ -23,3 +23,11 @@ Open `index.html` in a browser, or run `node server.js` and visit http://localho
 ## Data
 
 Entries are saved in your browser's local storage. There is no sign-in or database, so nothing syncs between devices.
+
+## Tests
+
+```bash
+node --test
+```
+
+Needs Node.js 18 or later, with nothing to install.
